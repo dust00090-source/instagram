@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Jump Scare!</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    #clickText {
+      color: white;
+      font-size: 2rem;
+    }
+    #videoWrapper {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+    }
+    #videoWrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body id="body">
+  <div id="clickText">Başlamak için tıkla 😈</div>
+  <div id="videoWrapper">
+    <iframe
+      id="jumpVid"
+      src=""
+      allow="autoplay; fullscreen"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    const body = document.getElementById("body");
+    const clickText = document.getElementById("clickText");
+    const videoWrapper = document.getElementById("videoWrapper");
+    const jumpVid = document.getElementById("jumpVid");
+
+    body.addEventListener("click", () => {
+      jumpVid.src = "https://www.youtube.com/embed/3cyS6wMVCqI?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1";
+
+      clickText.style.display = "none";
+      videoWrapper.style.display = "block";
+
+      if (body.requestFullscreen) {
+        body.requestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
